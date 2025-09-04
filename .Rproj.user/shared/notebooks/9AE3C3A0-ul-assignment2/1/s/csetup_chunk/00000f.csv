@@ -3,7 +3,7 @@
 "0",""
 "0","required_packages <- c(""dplyr"", ""ggplot2"", ""tidyr"", ""class"", ""keras"", ""tensorflow"","
 "0","                      ""vegan"", ""gridExtra"", ""knitr"", ""kableExtra"", ""caret"", "
-"0","                      ""RColorBrewer"", ""microbenchmark"", ""reshape2"", ""MLmetrics"")"
+"0","                      ""RColorBrewer"", ""microbenchmark"", ""reshape2"", ""MLmetrics"", ""scales"")"
 "0",""
 "0","installed <- installed.packages()[, ""Package""]"
 "0","missing_packages <- setdiff(required_packages, installed)"
@@ -30,10 +30,7 @@
 "0","  library(reshape2)"
 "0","  library(MLmetrics)"
 "0","})"
-"2","G2;H2;Warningh: package ‘vegan’ was built under R version 4.5.1g
-"
-"2","G2;H2;Warningh: package ‘permute’ was built under R version 4.5.1g
-"
+"0",""
 "0","# Set theme and options"
 "0","theme_set(theme_minimal())"
 "0","options(scipen = 999)"
