@@ -1,0 +1,22 @@
+# List files in inst/extdata
+files <- list.files("inst/extdata", full.names = TRUE)
+
+# Loop through each file
+for (f in files) {
+  # Extract base name without extension
+  name <- tools::file_path_sans_ext(basename(f))
+  
+  # Read data depending on extension
+  if (grepl("\\.csv$", f, ignore.case = TRUE)) {
+    dat <- read.csv(f, stringsAsFactors = FALSE)
+  } else if (grepl("\\.tsv$", f, ignore.case = TRUE)) {
+    dat <- read.delim(f, stringsAsFactors = FALSE)
+  } else {
+    message("Skipping unsupported file: ", f)
+    next
+  }
+  
+  # Save to ./data as RData
+  save(dat, file = file.path("data", paste0(name, ".RData")))
+  message("Saved: ", name, ".RData")
+}
